@@ -47,7 +47,8 @@ unset($_SESSION['flash'], $_SESSION['error']);
         <td><?= h($r['nome']) ?></td>
         <td><?= h($r['email']) ?></td>
         <td><?= h($r['telefone'] ?? '') ?></td>
-        <td><?= h($r['data_cadastro']) ?></td>
+        <td><?= date('d/m/Y H:i:s', strtotime($r['data_cadastro'])) ?></td>
+
         <td>
           <a class="btn btn-sm btn-secondary" href="index.php?action=edit&id=<?= (int)$r['id'] ?>">Editar</a>
           <form class="d-inline" action="index.php?action=delete&id=<?= (int)$r['id'] ?>" method="post" onsubmit="return confirm('Excluir este cliente?');">
